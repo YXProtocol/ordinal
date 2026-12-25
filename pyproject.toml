@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ordinal-calculus"
+version = "1.0.0"
+description = "A Python package for ordinal arithmetic"
+readme = "README.md"
+requires-python = ">=3.15"
+authors = [
+    {name = "YXProtocol", email = "YXProtocol@outlook.com"}
+]
+license = "MIT"
+license-files = ["LICENSE"]
+keywords = [
+    "python",
+    "ordinal",
+    "ordinal-arithmetic",
+    "ordinal-numbers",
+    "fundamental-sequence",
+    "googology",
+    "growing-hierarchy",
+    "transfinite",
+    "immutable",
+]
+classifiers = [
+    "Programming Language :: Python :: 3.15",
+    "Operating System :: OS Independent",
+    "Typing :: Typed",
+]
+dependencies = [
+    "tb_hide>=0.1.0",
+    "python-flint>=0.9.0"
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+minversion = "7.0"
+addopts = "-ra -q"
+testpaths = ["tests"]

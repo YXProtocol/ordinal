@@ -3,7 +3,7 @@
 import unittest
 from random import randrange
 
-from ordinal import Ordinal, omega
+from ordinal_calculus import Ordinal, omega
 
 
 class TestOrdinal(unittest.TestCase):
