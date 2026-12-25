@@ -347,16 +347,16 @@ class Ordinal(numbers.Number, metaclass=OrdMeta):
 
     Parameters
     ----------
-    init_num : ord_init
+    content : ord_init
         The object which will be used to build up an `Ordinal`.
-        If the init_num is an `Ordinal`, it will be directly returned.
+        If the `content` is an `Ordinal`, it will be directly returned.
 
     Raises
     ------
     TypeError
-        If `init_num`'s type is not `ord_init`.
+        If `content`'s type is not `ord_init`.
     ValueError
-        If `init_num` contains or is negative `int` object(s).
+        If `content` contains or is negative `int` object(s).
 
     Attributes
     ----------
@@ -372,7 +372,7 @@ class Ordinal(numbers.Number, metaclass=OrdMeta):
         or `ValueError`(strict mode).
     successor : Ordinal
         The successor of the `Ordinal`. Read-only.
-    LaTeX : str
+    latex : str
         The LaTeX format string of the `Ordinal`. Read-only.
 
     Methods
@@ -395,7 +395,7 @@ class Ordinal(numbers.Number, metaclass=OrdMeta):
     If you want to implement `Ordinal`'s subclass,
     please make sure the subclass's instances
     are the fixed points of f(alpha) = omega^{alpha}.
-    We strongly recommand you to implement a virtual one.
+    We strongly recommend you to implement a virtual one.
 
     Examples
     --------

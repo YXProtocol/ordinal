@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-26
+
+### Fixed
+
+- Fixed the typo and inconsistencies
+in docstring of `Parameters` and `Attributes` of `Ordinal`.
+
 ## [1.0.0] - 2026-12-26
 
 ### Added

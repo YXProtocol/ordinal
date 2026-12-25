@@ -1,5 +1,7 @@
 # ordinal-calculus
 
+**[API Reference](https://yxprotocol.github.io/ordinal/)**
+
 A Python package for ordinal arithmetic.
 
 ## Installation

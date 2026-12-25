@@ -13,6 +13,12 @@ which blocks my development of `OrdSchema`.
 
 ### vnext : ---
 
+## v1.0.1 : 2026-12-26
+
+Fix docstring of `Ordinal`.
+
+Add API Reference.
+
 ## v1.0.0 : 2026-12-26
 
 `Ordinal.register` will given default implementation of properties

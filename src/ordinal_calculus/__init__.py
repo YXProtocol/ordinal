@@ -53,7 +53,7 @@ from .ordinal import Ordinal, omega
 from .ordinal import ord_num, ord_map, ord_seq, ord_init, int_slice
 from .errors import SubtractionDomainError
 
-__version__ = '1.0.0'
+__version__ = '1.0.1'
 __author__ = 'YXProtocol'
 
 __all__ = [
