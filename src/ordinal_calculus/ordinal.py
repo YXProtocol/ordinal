@@ -1783,11 +1783,13 @@ class Ordinal(numbers.Number, metaclass=OrdMeta):
                 continue
             if name not in consts or replace:
                 consts[name] = value
+                exist = mem.get(value, '')
+                exlen = len(exist) or inf
                 if(
                     value.is_transfinite() and
                     isinstance(name, str) and not name.startswith(OID) and
-                    len(name) < len(Ordinal.__memory[value])
-                ):
+                    len(name) < exlen
+                ) or replace:
                     mem[value] = name
         if errors:
             raise ExceptionGroup("something is not ordinal", errors)

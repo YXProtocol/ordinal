@@ -13,7 +13,13 @@ which blocks my development of `OrdSchema`.
 
 ### vnext : ---
 
-## v1.1.0
+## v1.1.1 : 2026-12-27
+
+Fix the bug introduced by stable `Ordinal.collect`.
+
+Am I too impetuous?
+
+## v1.1.0 : 2026-12-27
 
 Fix docstring of `Ordinal` and bugs.
 
