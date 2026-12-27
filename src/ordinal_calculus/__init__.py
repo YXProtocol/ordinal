@@ -40,6 +40,12 @@ int_slice : TypeAlias
 
 Submodules
 ----------
+veblen
+    Provide transfinite veblen function
+    which push the supreme to Large Veblen Ordinal.
+factors
+    Provide a factorization function
+    to get the prime factors of an ordinal.
 growing
     Four common growing-hierarchy functions
     provided for googologists.
@@ -53,7 +59,7 @@ from .ordinal import Ordinal, omega
 from .ordinal import ord_num, ord_map, ord_seq, ord_init, int_slice
 from .errors import SubtractionDomainError
 
-__version__ = '1.0.1'
+__version__ = '1.1.0-alpha.1'
 __author__ = 'YXProtocol'
 
 __all__ = [

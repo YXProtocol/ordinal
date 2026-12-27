@@ -361,7 +361,7 @@ class Ordinal(numbers.Number, metaclass=OrdMeta):
     Attributes
     ----------
     strict_mode : ClassVar[bool]
-        The strict mode. Default value: `False`
+        The strict mode. Default value: `False`.
         Influence behaviors of some functions of `Ordinal`.
     power_coefs : frozendict[ord_num, Natural]
         The CNF dict. Read-only.
@@ -400,10 +400,10 @@ class Ordinal(numbers.Number, metaclass=OrdMeta):
     Examples
     --------
     >>> a = Ordinal(6)
-    >>> a.LaTeX
+    >>> a.latex
     '6'
     >>> b = Ordinal([3, 5, 2])
-    >>> b.LaTeX
+    >>> b.latex
     '\\omega^{2} \\cdot 3+\\omega \\cdot 5+2'
     >>> print(a+b)
     omega^{2}*3+omega*5+2
@@ -412,7 +412,7 @@ class Ordinal(numbers.Number, metaclass=OrdMeta):
     >>> c = Ordinal({4: 1, 7: 2})
     >>> print(c)
     omega^{7}*2+omega^{4}
-    >>> omega[4]
+    >>> print(omega[4])
     4
     >>> print((omega**omega)[3])
     omega^{3}
@@ -1783,7 +1783,11 @@ class Ordinal(numbers.Number, metaclass=OrdMeta):
                 continue
             if name not in consts or replace:
                 consts[name] = value
-                if value.is_transfinite() and not name.startswith(OID):
+                if(
+                    value.is_transfinite() and
+                    isinstance(name, str) and not name.startswith(OID) and
+                    len(name) < len(Ordinal.__memory[value])
+                ):
                     mem[value] = name
         if errors:
             raise ExceptionGroup("something is not ordinal", errors)
@@ -2320,8 +2324,8 @@ class Ordinal(numbers.Number, metaclass=OrdMeta):
                 needOrdinal % 'number'
             ) from None
         result = Counter()
-        for (sp, sc) in self.power_coefs:
-            for (vp, vc) in value.power_coefs:
+        for (sp, sc) in self.power_coefs.items():
+            for (vp, vc) in value.power_coefs.items():
                 result[Ordinal(sp).natural_add(vp)] += sc*vc
         return Ordinal(result)
 
@@ -2408,8 +2412,8 @@ class Ordinal(numbers.Number, metaclass=OrdMeta):
     def to_json_dict(
         self,
         memo: JsonEnMemo[Ordinal] | None = None
-    ) -> dict:
-        "Translate an `Ordinal` into a JSON object."
+    ) -> dict | str:
+        "Translate an `Ordinal` into a JSON object or its constant name."
         if memo is None:
             memo = JsonEnMemo()
         if self in Ordinal.__memory:
@@ -2432,7 +2436,7 @@ class Ordinal(numbers.Number, metaclass=OrdMeta):
             memo = JsonDeMemo()
         if isinstance(jsond, (int, list)):
             raise ValueError(
-                "not a json of an `Ordinal`"
+                "not a json of an 'Ordinal'"
             )
         if isinstance(jsond, str):
             if jsond.startswith(OID):
@@ -2444,6 +2448,10 @@ class Ordinal(numbers.Number, metaclass=OrdMeta):
                 except ValueError:
                     raise ValueError(f"{jsond} is not an oid") from None
             return Ordinal[jsond]
+        if not isinstance(jsond, dict):
+            raise TypeError(
+                "not a json of an 'Ordinal'"
+            )
         if jsond.get("type", None) != "ordinal":
             raise ValueError(
                 "not a json dict of an 'Ordinal'"

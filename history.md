@@ -13,6 +13,14 @@ which blocks my development of `OrdSchema`.
 
 ### vnext : ---
 
+## v1.1.0
+
+Fix docstring of `Ordinal` and bugs.
+
+Unseal `veblen`.
+
+Now `Ordinal.collect` functions more stable.
+
 ## v1.0.1 : 2026-12-26
 
 Fix docstring of `Ordinal`.
