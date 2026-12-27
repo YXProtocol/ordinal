@@ -13,7 +13,7 @@ plugins:
           paths: [src]
           options:
             docstring_style: numpy
-            show_souce: true
+            show_source: true
             separate_signature: true
 
 nav:
