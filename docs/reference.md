@@ -2,6 +2,8 @@
 
 ::: ordinal_calculus.ordinal
 
+::: ordinal_calculus.veblen
+
 ::: ordinal_calculus.natural
 
 ::: ordinal_calculus.factors
