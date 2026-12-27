@@ -37,15 +37,16 @@ class M(BaseModel):
 
 ## Features
 
-- Complete ordinal arithmetic under $\epsilon_{0}$:
-  - Addition
-  - Multiplication
-  - Power
-  - Left and right subtraction
+- Complete ordinal arithmetic under Large Veblen Ordinal:
+  - Addition.
+  - Multiplication.
+  - Power.
+  - Left and right subtraction.
   - Euclidean division with remainder.
-  - **Fundamental sequence**
-  - Hessenberg addition and multiplication
-- Support growing hierarchies
+  - **Fundamental sequence**.
+  - **Transfinite veblen** function.
+  - Hessenberg addition and multiplication.
+- Support growing hierarchies.
 - Support $\LaTeX$ output and rendering in IPython/Jupyter.
 - Support JSON serialization and deserialization.
 - Support `Pydantic` partially.
